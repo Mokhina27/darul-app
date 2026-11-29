@@ -165,6 +165,36 @@
     if (a && c.title.endsWith(a)) return esc(c.title.slice(0, -a.length)) + '<em>' + esc(a) + '</em>';
     return esc(c.title);
   };
+  const asList = (v) => (Array.isArray(v) ? v : (v ? [v] : []));
+  function infoCells(c) {
+    const cells = [
+      ['Старт', c.start],
+      ['Длительность', c.duration],
+      ['Расписание', c.schedule],
+      ['Формат', c.format || 'онлайн'],
+      ['Стоимость', c.price],
+      ['Учениц в группе', c.groupSize]
+    ].filter((x) => x[1]);
+    return cells.map((x, i) => {
+      const tone = (Math.floor(i / 2) + (i % 2)) % 2 === 0 ? 'paper' : 'lav';
+      return `<div class="info ${tone}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`;
+    }).join('');
+  }
+  function teacherCard(c) {
+    const t = typeof c.teacher === 'string' ? { name: c.teacher } : (c.teacher || null);
+    if (!t || !t.name) return '';
+    const letter = t.name.replace(/^(устаза|устаз|учитель|преподаватель)\s+/i, '').trim().charAt(0).toUpperCase();
+    return `
+      <div class="teacher-card">
+        <div class="teacher-mono">${esc(letter)}</div>
+        <div class="grow">
+          <span class="label plum">Преподаватель</span>
+          <b class="teacher-name">${esc(t.name)}</b>
+          ${t.about ? `<span class="teacher-about">${esc(t.about)}</span>` : ''}
+        </div>
+        <span class="abs teacher-star" data-sticker="sparkle"></span>
+      </div>`;
+  }
   const metaText = (c) => c.note || `Старт ${c.start} · ${c.schedule}`;
 
   let tab = 'new', query = '';
@@ -177,7 +207,7 @@
         <div class="cc-body">
           <span class="cc-title">${esc(c.title)}</span>
           <span class="cc-meta">${esc(metaText(c))}</span>
-          <span class="chip lav">${esc(c.level)}</span>
+          <span class="cc-row"><span class="chip lav">${esc(c.level)}</span>${c.price ? `<span class="cc-price">${esc(c.price)}</span>` : ''}</span>
         </div>
         <span class="go-circle"><i data-icon="arrow"></i></span>
         ${c.isNew ? '<span class="new-tag">новинка</span>' : ''}
@@ -211,17 +241,28 @@
         <p class="cd-desc">${esc(c.description)}</p>
       </div>
       <div class="info-grid" style="margin-top:16px">
-        <div class="info paper"><span>Старт</span><b>${esc(c.start)}</b></div>
-        <div class="info lav"><span>Длительность</span><b>${esc(c.duration)}</b></div>
-        <div class="info lav"><span>Расписание</span><b>${esc(c.schedule)}</b></div>
-        <div class="info paper"><span>Формат</span><b>онлайн</b></div>
+        ${infoCells(c)}
       </div>
+      ${teacherCard(c)}
       <div class="lined checklist" style="margin-top:16px">
         <h2>Что вы изучите</h2>
         ${(c.learn || []).map((t) => `<div class="check">${ICON.check}${esc(t)}</div>`).join('')}
         <span class="abs" data-sticker="sparkle"></span>
-      </div>`;
-    $('#cd-seats').textContent = c.seats || '';
+      </div>
+      ${asList(c.requirements).length ? `
+      <div class="note lav rel req-note">
+        <span class="abs tape-top" data-sticker="tape" data-color="#E9DCCB"></span>
+        <h2>Требования</h2>
+        ${asList(c.requirements).map((t) => `<div class="req-item"><span class="dot"></span><span>${esc(t)}</span></div>`).join('')}
+      </div>` : ''}
+      ${asList(c.extra).map((x) => `
+      <div class="lined extra-card">
+        <span class="label plum">${esc(x.title || '')}</span>
+        <p>${esc(x.text || '')}</p>
+      </div>`).join('')}`;
+    const seatsText = c.seats ? (c.groupSize ? `${c.seats} из ${c.groupSize}` : String(c.seats)) : '';
+    $('#cd-seats').textContent = seatsText;
+    $('.seats').hidden = !seatsText;
     hydrate($('#course-body'));
     show('course');
   }

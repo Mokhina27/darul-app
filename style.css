@@ -171,6 +171,8 @@ i[data-icon] svg{width:100%;height:100%}
 .cc-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .cc-title{font-weight:700;font-size:15px;line-height:1.25}
 .cc-meta{font-size:12px;color:var(--muted)}
+.cc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cc-price{font-family:var(--hand);font-size:19px;font-weight:700;color:var(--mocha);line-height:1}
 .go-circle{width:36px;height:36px;border-radius:50%;background:var(--esp);color:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .go-circle i[data-icon]{width:16px;height:16px}
 .new-tag{position:absolute;right:58px;top:-12px;font-family:var(--hand);font-size:17px;font-weight:700;color:var(--ivory);background:var(--plum);padding:1px 10px 3px;border-radius:999px;transform:rotate(-6deg);box-shadow:0 0 0 3px #fff}
@@ -206,6 +208,21 @@ i[data-icon] svg{width:100%;height:100%}
 .seats{display:flex;flex-direction:column}
 .seats span{font-size:11px;color:var(--muted)}
 .seats b{font-size:28px;line-height:1}
+
+/* требования и доп. блоки */
+.req-note{margin-top:24px;padding:20px 16px 14px;--r:-1deg}
+.req-note h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 4px;color:var(--plum-dd)}
+.req-item{display:flex;gap:10px;align-items:baseline;font-size:20px;font-weight:600;line-height:1.25}
+.req-item .dot{width:7px;height:7px;border-radius:50%;background:var(--plum);flex-shrink:0;transform:translateY(-3px)}
+.extra-card{margin-top:16px;border-radius:18px;padding:14px 18px 10px}
+.extra-card p{margin:2px 0 0;font-family:var(--hand);font-size:20px;font-weight:600;line-height:26px}
+
+/* преподаватель */
+.teacher-card{position:relative;margin-top:16px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:var(--ivory);border:1px solid var(--sand);box-shadow:var(--shadow)}
+.teacher-mono{width:56px;height:56px;flex-shrink:0;border-radius:50%;background:var(--lav);box-shadow:0 0 0 3px var(--ivory),0 0 0 4.5px var(--lilac);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--plum-d)}
+.teacher-name{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.1;margin-top:2px}
+.teacher-about{display:block;font-family:var(--hand);font-size:18px;font-weight:600;line-height:1.15;color:var(--muted);margin-top:2px}
+.teacher-star{right:-8px;top:-14px;width:36px;height:36px}
 
 /* ---------- запись ---------- */
 .steps{flex:1;display:flex;flex-direction:column;gap:6px}
